@@ -1,0 +1,36 @@
+services:
+  web:
+    image: legacy-store-app:1.0
+    container_name: legacy-store-app
+    ports:
+      - "8085:8080"
+      - "8086:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__CYCLE_STOREEntities=metadata=res://*/Business.CycleModel.csdl|res://*/Business.CycleModel.ssdl|res://*/Business.CycleModel.msl;provider=System.Data.SqlClient;provider connection string="data source=sqlserver;initial catalog=CYCLE_STORE;user id=sa;password=YourStrong@Passw0rd;MultipleActiveResultSets=True;App=EntityFramework"
+    depends_on:
+      - sqlserver
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: store-sql-server
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Passw0rd
+      - MSSQL_PID=Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+      - ./CYCLE_STORE_Schema_data.sql:/init.sql
+      - ./init-db.sh:/init-db.sh
+    command: >
+      bash -c "
+      /opt/mssql/bin/sqlservr &
+      sleep 30s &&
+      /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P YourStrong@Passw0rd -C -i /init.sql &&
+      wait
+      "
+
+volumes:
+  sqldata:

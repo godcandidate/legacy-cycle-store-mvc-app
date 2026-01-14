@@ -1,0 +1,24 @@
+@model AdventureWorks.Business.ProductCategory
+@{
+    ViewBag.Title = Model.Name;
+    Layout = "~/Views/Shared/_SiteLayout.cshtml";
+}
+
+<div style="max-width: 900px; margin: 0 auto; padding: 60px 20px; position: relative; z-index: 1;">
+    <a href="/" style="display: inline-block; background: rgba(255,255,255,0.95); color: #1e3c72; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; font-weight: 500; cursor: pointer; margin-bottom: 40px; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: all 0.2s;"
+       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.15)';" 
+       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 10px rgba(0,0,0,0.1)';">← Back to Categories</a>
+    <h1 style="color: #ffffff; font-size: 42px; margin-bottom: 30px; font-weight: 700;">@Model.Name</h1>
+    
+    <div style="background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 16px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+        <div style="display: grid; gap: 12px;">
+            @foreach (var subCategory in Model.ProductSubcategories.ToList())
+            {
+                <a href="@Url.Action("Subcategory", "Products", new { name = subCategory.Name })" 
+                   style="display: block; padding: 18px 24px; background: #f8f9fa; border-radius: 10px; text-decoration: none; color: #1e3c72; font-size: 16px; font-weight: 500; transition: all 0.2s; border: 2px solid transparent;"
+                   onmouseover="this.style.borderColor='#2a5298'; this.style.transform='translateX(8px)'; this.style.background='#ffffff';" 
+                   onmouseout="this.style.borderColor='transparent'; this.style.transform='translateX(0)'; this.style.background='#f8f9fa';">@subCategory.Name</a>
+            }
+        </div>
+    </div>
+</div>

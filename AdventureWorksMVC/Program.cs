@@ -22,6 +22,7 @@
 
                 // Store configuration in static ConfigurationManager
                 ConfigurationManager.Configuration = builder.Configuration;
+                AdventureWorks.Business.ConfigHelper.Configuration = builder.Configuration;
 
                 // Add services to the container (formerly ConfigureServices)
                 builder.Services.AddControllersWithViews();

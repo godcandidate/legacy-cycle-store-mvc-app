@@ -1,12 +1,6 @@
-<script src="~/js/Default.js"></script>
 @{
-    ViewBag.Title = "Legacy Cycles";
+    ViewBag.Title = "Unicorn Bike Rentals";
     Layout = "~/Views/Shared/_SiteLayout.cshtml";
 }
 
-<div id="homepage" class="">
-    @ViewBag.ErrMsg
-    <div class="content-mid">
-        @await Component.InvokeAsync("ContentLayout")
-    </div>
-</div>
+@await Component.InvokeAsync("ContentLayout")

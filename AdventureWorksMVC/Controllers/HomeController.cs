@@ -7,6 +7,11 @@ namespace AdventureWorks.Controllers
 {
     public class HomeController : Controller
     {
+        public ActionResult Index()
+        {
+            ViewBag.BodyClass = "homepage";
+            return View("Default");
+        }
 
         public ActionResult Default()
         {

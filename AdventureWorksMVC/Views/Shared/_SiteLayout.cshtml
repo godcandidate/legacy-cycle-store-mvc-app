@@ -1,36 +1,37 @@
 <!DOCTYPE html>
-
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
-    <title>Legacy Cycles</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" href="favicon/favicon-32x32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="favicon/favicon-16x16.png" sizes="16x16" />
-    <link rel="manifest" href="favicon/manifest.json" />
-    <link rel="mask-icon" href="favicon/safari-pinned-tab.svg" color="#503b75" />
-
-    <!--Project CSS/JS-->           
-   
-    <link href="@Url.Content("~/css/StyleSheet.css")" rel="stylesheet" />
-
-
-   
+    <title>Unicorn Bike Rentals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif !important;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+            min-height: 100vh;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+            background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.2) 0%, transparent 50%), 
+                              radial-gradient(circle at 80% 80%, rgba(255,255,255,0.2) 0%, transparent 50%), 
+                              radial-gradient(circle at 40% 20%, rgba(255,255,255,0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        #main-content { position: relative; z-index: 1; }
+    </style>
 </head>
-<body class='@ViewBag.BodyClass' id="body1">
-    @await Component.InvokeAsync("HeaderLayout")
-    <div id="doc2" class="yui-t3 wrapper">
-        <div id="bd">
-            <div id="yui-main">
-                <div class="content">
-                   <div>
-                      @RenderBody()
-                   </div>
-                </div>
-            </div>
-        </div>
+<body>
+    <div id="main-content">
+        @RenderBody()
     </div>
-       
-    
 </body>
 </html>

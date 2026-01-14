@@ -12,12 +12,18 @@ namespace AdventureWorks.Business
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
+    using Microsoft.Extensions.Configuration;
     
     public partial class CYCLE_STOREEntities : DbContext
     {
         public CYCLE_STOREEntities()
-            : base("name=CYCLE_STOREEntities")
+            : base(GetConnectionString())
         {
+        }
+
+        private static string GetConnectionString()
+        {
+            return ConfigHelper.Configuration?.GetConnectionString("CYCLE_STOREEntities") ?? "name=CYCLE_STOREEntities";
         }
     
         protected override void OnModelCreating(DbModelBuilder modelBuilder)

@@ -1,28 +1,27 @@
 @model AdventureWorks.Models.SiteLayoutModel
-@{
-	string categoryNameMenu, categoryNameList;
-}
-<div class="content">
-	<div class="footerinner">
-		<div id="PnlExpFooter">
-			<div>
-				@foreach (var category in Model.ProductCategories)
+<div style="max-width: 900px; margin: 0 auto; padding: 60px 20px; position: relative; z-index: 1;">
+	<div style="text-align: center; margin-bottom: 60px;">
+		<h1 style="color: #ffffff; font-size: 52px; margin: 0 0 10px 0; font-weight: 700; letter-spacing: -0.5px;">Unicorn Bike Rentals</h1>
+		<p style="color: rgba(255,255,255,0.8); font-size: 18px; margin: 0; font-weight: 400;">Premium bikes and gear for your next adventure</p>
+	</div>
+	
+	<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;">
+	@foreach (var category in Model.ProductCategories)
+	{
+		<div style="background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 16px; padding: 50px 30px; cursor: pointer; text-align: center; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 20px rgba(0,0,0,0.1);"
+			onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 30px rgba(0,0,0,0.2)';" 
+			onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.1)';">
+			<h2 style="color: #1e3c72; font-size: 32px; margin-bottom: 20px; font-weight: 700;">@category.Name</h2>
+			<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+				@foreach (var subCategory in category.ProductSubcategories.ToList())
 				{
-				categoryNameMenu = category.Name + "Menu";
-				categoryNameList = category.Name + "List";
-				<div asp-for="@category.Name" class="@categoryNameMenu" )>
-					<h1>
-						<b>@category.Name</b>
-					</h1>
-					<ul class="@categoryNameList">
-						@foreach (var subCategory in category.ProductSubcategories.ToList())
-						{
-						<li>@subCategory.Name</li>
-						}
-					</ul>
-				</div>
+					<a href="@Url.Action("Subcategory", "Products", new { name = subCategory.Name })" 
+					   style="display: block; padding: 12px; background: #f8f9fa; border-radius: 10px; text-decoration: none; color: #1e3c72; text-align: center; font-weight: 500; transition: all 0.2s; font-size: 14px; border: 2px solid transparent;"
+					   onmouseover="this.style.borderColor='#2a5298'; this.style.background='#ffffff';" 
+					   onmouseout="this.style.borderColor='transparent'; this.style.background='#f8f9fa';">@subCategory.Name</a>
 				}
 			</div>
 		</div>
+	}
 	</div>
 </div>
